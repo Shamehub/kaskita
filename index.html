@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PT. Shamuetz Abadi - Premium Dashboard</title>
+    <!-- Favicon inline agar tidak muncul error 404 -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310401b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-size='34' fill='%23ffc107' font-family='Arial, sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS untuk styling utilitas -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome untuk icon -->
@@ -14,7 +16,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <script>
-        // Konfigurasi tema Tailwind untuk mencocokkan permintaan warna (kuning dan hijau muda dominan, sidebar hijau tua)
         tailwind.config = {
             theme: {
                 extend: {
@@ -23,12 +24,12 @@
                     },
                     colors: {
                         brand: {
-                            light: '#d4edda', // Hijau muda (success bg)
-                            DEFAULT: '#28a745', // Hijau utama
-                            dark: '#155724', // Hijau tua
-                            yellow: '#ffc107', // Kuning peringatan/aksen
-                            yellowDark: '#e0a800', // Kuning gelap
-                            sidebar: '#0f3e1a', // Hijau sangat tua untuk sidebar
+                            light: '#d4edda',
+                            DEFAULT: '#28a745',
+                            dark: '#155724',
+                            yellow: '#ffc107',
+                            yellowDark: '#e0a800',
+                            sidebar: '#0f3e1a',
                         }
                     }
                 }
@@ -36,10 +37,8 @@
         }
     </script>
     <style>
-        /* Gaya kustom untuk efek premium */
         body {
-            background-color: #f3f4f6; /* Abu-abu sangat terang untuk latar belakang */
-            /* Pastikan tidak ada scroll horizontal pada body */
+            background-color: #f3f4f6;
             overflow-x: hidden;
         }
         .glass-panel {
@@ -49,7 +48,6 @@
             box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
         }
         .sidebar-gradient {
-            /* Gradasi hijau tua ke kuning untuk sidebar sesuai permintaan */
             background: linear-gradient(180deg, #10401b 0%, #2e7a3a 70%, #d4b522 100%);
         }
         .text-gradient {
@@ -58,8 +56,6 @@
             -webkit-text-fill-color: transparent;
             background-image: linear-gradient(to right, #28a745, #ffc107);
         }
-        
-        /* Animasi Transisi Halaman */
         .page-section {
             display: none;
             animation: fadeIn 0.4s ease-in-out;
@@ -71,8 +67,6 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Notifikasi Toast */
         #toast {
             visibility: hidden;
             min-width: 250px;
@@ -100,13 +94,10 @@
             from {bottom: 30px; opacity: 1;}
             to {bottom: 0; opacity: 0;}
         }
-
-        /* Responsif Sidebar Mobile */
         .sidebar {
             transition: transform 0.3s ease-in-out;
             z-index: 40;
         }
-        
         @media (max-width: 767px) {
             .sidebar {
                 transform: translateX(-100%);
@@ -141,7 +132,6 @@
 
     <!-- Sidebar Area -->
     <aside id="sidebar" class="sidebar sidebar-gradient text-white w-60 flex-shrink-0 flex flex-col shadow-2xl h-full">
-        <!-- Logo/Brand Area -->
         <div class="h-16 flex items-center justify-center border-b border-white/20">
             <h1 class="text-xl font-bold tracking-wider">
                 <i class="fa-solid fa-leaf mr-2 text-brand-yellow"></i>
@@ -149,7 +139,6 @@
             </h1>
         </div>
 
-        <!-- Menu Navigasi -->
         <nav class="flex-1 px-4 py-4 space-y-1.5 overflow-y-auto text-sm">
             <a href="#" onclick="showPage('dashboard', this)" class="menu-item flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 bg-white/20 font-medium">
                 <i class="fa-solid fa-chart-pie w-5 text-center"></i>
@@ -169,7 +158,6 @@
             </a>
         </nav>
 
-        <!-- Bagian Bawah Sidebar (Info User) -->
         <div class="p-4 border-t border-white/20">
             <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-full bg-brand-yellow flex items-center justify-center text-brand-dark font-bold text-sm">
@@ -185,19 +173,15 @@
 
     <!-- Konten Utama Area -->
     <main class="main-content flex-1 flex flex-col h-full overflow-hidden bg-[#f8fafc]">
-        
-        <!-- Header Atas -->
         <header class="h-16 glass-panel border-b border-gray-200 flex items-center justify-between px-5 z-10 sticky top-0">
             <div class="flex items-center gap-4">
-                <!-- Tombol Menu Mobile -->
                 <button onclick="toggleSidebar()" class="md:hidden text-gray-500 hover:text-brand-dark focus:outline-none">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
                 <h2 id="page-title" class="text-lg font-bold text-gray-800">Ringkasan Dashboard</h2>
             </div>
-            
+
             <div class="flex items-center gap-3">
-                <!-- Tombol Akses -->
                 <button id="btn-akses" onclick="openAccessModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm transition-all border bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100">
                     <i id="icon-akses" class="fa-solid fa-lock"></i>
                     <span id="label-akses">Akses (Read Only)</span>
@@ -206,20 +190,15 @@
                 <span class="text-xs font-medium text-gray-500 hidden sm:block bg-white px-3 py-1.5 rounded-full shadow-sm border border-gray-100">
                     <i class="fa-regular fa-calendar mr-1 text-brand"></i> <span id="current-date">Hari ini</span>
                 </span>
-                <!-- Indikator Loading Global -->
                 <div id="global-loader" class="hidden">
                     <i class="fa-solid fa-circle-notch fa-spin text-brand text-lg"></i>
                 </div>
             </div>
         </header>
 
-        <!-- Area Konten Dinamis yang bisa di-scroll -->
         <div class="flex-1 overflow-x-hidden overflow-y-auto p-4 md:p-6 lg:p-6">
-            
             <!-- 1. HALAMAN DASHBOARD -->
             <div id="page-dashboard" class="page-section active">
-                
-                <!-- Filter Bulan di Dashboard -->
                 <div class="flex justify-between items-center mb-5">
                     <h3 class="text-base font-semibold text-gray-700">Ikhtisar Keuangan</h3>
                     <div class="flex items-center bg-white rounded-lg shadow-sm border border-gray-200 px-3 py-1.5">
@@ -242,9 +221,7 @@
                     </div>
                 </div>
 
-                <!-- Kartu Ringkasan (Cards) -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <!-- Kartu Pemasukan -->
                     <div class="glass-panel rounded-2xl p-5 relative overflow-hidden group">
                         <div class="absolute -right-4 -top-4 w-24 h-24 bg-green-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
                         <div class="flex justify-between items-start mb-3 relative z-10">
@@ -258,7 +235,6 @@
                         </div>
                     </div>
 
-                    <!-- Kartu Pengeluaran -->
                     <div class="glass-panel rounded-2xl p-5 relative overflow-hidden group">
                         <div class="absolute -right-4 -top-4 w-24 h-24 bg-red-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
                         <div class="flex justify-between items-start mb-3 relative z-10">
@@ -272,7 +248,6 @@
                         </div>
                     </div>
 
-                    <!-- Kartu Saldo Akhir -->
                     <div class="glass-panel rounded-2xl p-5 relative overflow-hidden group bg-gradient-to-br from-brand to-brand-yellow">
                         <div class="absolute -right-4 -top-4 w-24 h-24 bg-white rounded-full opacity-20 group-hover:scale-150 transition-transform duration-500"></div>
                         <div class="flex justify-between items-start mb-3 relative z-10">
@@ -287,7 +262,6 @@
                     </div>
                 </div>
 
-                <!-- Preview Transaksi Terakhir di Dashboard -->
                 <div class="glass-panel rounded-2xl p-5 shadow-sm">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-base font-bold text-gray-800">5 Transaksi Terakhir</h3>
@@ -304,7 +278,6 @@
                                 </tr>
                             </thead>
                             <tbody id="dash-table-body" class="text-sm">
-                                <!-- Data akan dimuat dengan JS -->
                                 <tr>
                                     <td colspan="4" class="text-center py-8 text-gray-400">
                                         <i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Memuat data...
@@ -320,7 +293,6 @@
             <div id="page-input-pemasukan" class="page-section">
                 <div class="max-w-xl mx-auto">
                     <div class="glass-panel rounded-2xl shadow-lg overflow-hidden">
-                        <!-- Header Form -->
                         <div class="bg-gradient-to-r from-green-500 to-green-400 p-4 text-white text-center">
                             <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-1.5 backdrop-blur-sm">
                                 <i class="fa-solid fa-arrow-turn-down text-lg"></i>
@@ -328,14 +300,12 @@
                             <h3 class="text-lg font-bold">Catat Pemasukan</h3>
                             <p class="text-green-50 text-xs mt-0.5">Tambahkan dana masuk ke kas</p>
                         </div>
-                        
-                        <!-- Peringatan Read Only -->
+
                         <div id="readonly-banner-in" class="bg-amber-50 border-b border-amber-200 px-5 py-2.5 flex items-center justify-between text-xs text-amber-800">
                             <span><i class="fa-solid fa-lock mr-1.5"></i> Mode Read Only. Klik tombol <strong>Akses</strong> untuk mulai input data.</span>
                             <button type="button" onclick="openAccessModal()" class="font-bold underline hover:text-amber-900 ml-2 whitespace-nowrap">Buka Akses</button>
                         </div>
 
-                        <!-- Form Area -->
                         <form id="form-pemasukan" onsubmit="submitPemasukan(event)" class="p-5 space-y-4 bg-white">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 mb-1.5">Tanggal Transaksi</label>
@@ -379,8 +349,6 @@
             <div id="page-input-pengeluaran" class="page-section">
                 <div class="max-w-xl mx-auto">
                     <div class="glass-panel rounded-2xl shadow-lg overflow-hidden">
-                        
-                        <!-- Header Form -->
                         <div class="bg-gradient-to-r from-red-500 to-red-400 p-4 text-white text-center">
                             <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-1.5 backdrop-blur-sm">
                                 <i class="fa-solid fa-arrow-turn-up text-lg"></i>
@@ -389,13 +357,11 @@
                             <p class="text-red-50 text-xs mt-0.5">Catat penggunaan dana kas</p>
                         </div>
 
-                        <!-- Peringatan Read Only -->
                         <div id="readonly-banner-out" class="bg-amber-50 border-b border-amber-200 px-5 py-2.5 flex items-center justify-between text-xs text-amber-800">
                             <span><i class="fa-solid fa-lock mr-1.5"></i> Mode Read Only. Klik tombol <strong>Akses</strong> untuk mulai input data.</span>
                             <button type="button" onclick="openAccessModal()" class="font-bold underline hover:text-amber-900 ml-2 whitespace-nowrap">Buka Akses</button>
                         </div>
-                        
-                        <!-- Form Area -->
+
                         <form id="form-pengeluaran" onsubmit="submitPengeluaran(event)" class="p-5 space-y-4 bg-white">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 mb-1.5">Tanggal Transaksi</label>
@@ -437,10 +403,7 @@
 
             <!-- 4. HALAMAN REKAPITULASI -->
             <div id="page-rekapitulasi" class="page-section">
-                
                 <div class="glass-panel rounded-2xl shadow-sm overflow-hidden flex flex-col h-[calc(100vh-120px)] min-h-[450px]">
-                    
-                    <!-- Toolbar Rekapitulasi (Filter & Print) -->
                     <div class="p-3 md:p-4 border-b border-gray-200 bg-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                         <div class="flex items-center space-x-2">
                             <div class="bg-gray-50 rounded-lg p-1.5 flex items-center border border-gray-200">
@@ -468,16 +431,12 @@
                         </button>
                     </div>
 
-                    <!-- Area yang akan di-print ke PDF -->
                     <div id="printable-area" class="flex-1 overflow-auto bg-white p-4 md:p-5">
-                        
-                        <!-- Header untuk PDF (disembunyikan di layar normal, tampil di PDF) -->
                         <div id="pdf-header" class="hidden mb-6 text-center border-b-2 border-gray-800 pb-4">
                             <h1 class="text-2xl font-bold uppercase tracking-widest text-brand-sidebar">Laporan Keuangan</h1>
                             <p class="text-gray-600 mt-1" id="pdf-subtitle">Periode: Semua Waktu</p>
                         </div>
 
-                        <!-- Ringkasan di atas tabel Rekap -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
                             <div class="bg-green-50 border border-green-100 p-3 rounded-xl">
                                 <p class="text-[10px] text-green-600 font-bold uppercase mb-0.5">Total Pemasukan</p>
@@ -493,7 +452,6 @@
                             </div>
                         </div>
 
-                        <!-- Tabel Data Rekapitulasi -->
                         <div class="border rounded-xl overflow-hidden">
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
@@ -506,7 +464,6 @@
                                     </tr>
                                 </thead>
                                 <tbody id="rekap-table-body" class="bg-white divide-y divide-gray-100">
-                                    <!-- Baris Loading -->
                                     <tr>
                                         <td colspan="5" class="px-6 py-10 text-center text-gray-400">
                                             <i class="fa-solid fa-circle-notch fa-spin text-2xl mb-2"></i>
@@ -519,7 +476,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </main>
 
@@ -560,40 +516,74 @@
         </div>
     </div>
 
-    <!-- Elemen Toast untuk pesan notifikasi -->
     <div id="toast">Data berhasil disimpan!</div>
 
-    <!-- Script Klien (JavaScript) -->
     <script>
+        // --- KONFIGURASI BACKEND DUAL-MODE ---
+        // GANTI dengan URL Web App Apps Script (/exec) milik Bosku!
+        const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwbN5WbqYIOy0H6xR5fyMov0eXQFXEty0PF3UL2l2Z6gIFrnZEsxJegb-FxXn7MepGY/exec";
+
+        function isAppsScriptEnv() {
+            return typeof google !== "undefined" && google.script && google.script.run;
+        }
+
+        function callBackend(action, payload = {}, method = "POST") {
+            return new Promise((resolve, reject) => {
+                if (isAppsScriptEnv()) {
+                    const runner = google.script.run
+                        .withSuccessHandler(resolve)
+                        .withFailureHandler(reject);
+
+                    if (action === "getDashboardData") return runner.getDashboardData();
+                    if (action === "verifyAccessCode") return runner.verifyAccessCode(payload.kodeAkses);
+                    if (action === "savePemasukan") return runner.savePemasukan(payload);
+                    if (action === "savePengeluaran") return runner.savePengeluaran(payload);
+                    return reject(new Error("Action tidak dikenal: " + action));
+                }
+
+                // Mode GitHub Pages / Hosting Eksternal
+                if (method === "GET") {
+                    const params = new URLSearchParams({ action, ...payload }).toString();
+                    fetch(`${GAS_API_URL}?${params}`)
+                        .then(res => res.json())
+                        .then(resolve)
+                        .catch(reject);
+                } else {
+                    fetch(GAS_API_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ action, ...payload })
+                    })
+                        .then(res => res.json())
+                        .then(resolve)
+                        .catch(reject);
+                }
+            });
+        }
+
         // --- State Global ---
-        // Variabel untuk menyimpan data cache agar tidak bolak-balik ke server jika tidak perlu
-        let globalDataCache = []; 
+        let globalDataCache = [];
         let globalTotalIn = 0;
         let globalTotalOut = 0;
         let globalSaldo = 0;
         let activeAccessCode = "";
 
-        // Saat halaman pertama dimuat
         document.addEventListener('DOMContentLoaded', () => {
-            // Set tanggal di input form ke hari ini secara default
             const today = new Date().toISOString().split('T')[0];
             document.getElementById('in-tanggal').value = today;
             document.getElementById('out-tanggal').value = today;
-            
-            // Set tanggal di header
+
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('current-date').innerText = new Date().toLocaleDateString('id-ID', options);
 
-            // Set bulan filter default ke bulan berjalan
             const currentMonth = (new Date().getMonth() + 1).toString().padStart(2, '0');
             document.getElementById('dash-month-filter').value = currentMonth;
             document.getElementById('rekap-month-filter').value = currentMonth;
 
-            // Cek apakah browser sudah menyimpan kode akses sebelumnya
             const savedCode = localStorage.getItem('kaskita_access_code') || "";
             if (savedCode) {
-                google.script.run
-                    .withSuccessHandler(function(res) {
+                callBackend("verifyAccessCode", { kodeAkses: savedCode }, "POST")
+                    .then(res => {
                         if (res.success) {
                             activeAccessCode = savedCode;
                         } else {
@@ -602,21 +592,18 @@
                         }
                         applyAccessMode();
                     })
-                    .withFailureHandler(function() {
+                    .catch(() => {
                         activeAccessCode = "";
                         applyAccessMode();
-                    })
-                    .verifyAccessCode(savedCode);
+                    });
             } else {
                 applyAccessMode();
             }
 
-            // Muat data awal langsung dari Spreadsheet
             loadDataFromGoogle();
         });
 
-        // --- Pengelolaan Mode Akses (Read Only / CRUD Aktif) ---
-
+        // --- Pengelolaan Mode Akses ---
         function openAccessModal() {
             document.getElementById('input-kode-akses').value = activeAccessCode || '';
             document.getElementById('access-modal').classList.remove('hidden');
@@ -636,7 +623,6 @@
             const bannerIn = document.getElementById('readonly-banner-in');
             const bannerOut = document.getElementById('readonly-banner-out');
 
-            // Update tombol Akses di header
             if (isUnlocked) {
                 btnAkses.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm transition-all border bg-green-50 text-green-700 border-green-200 hover:bg-green-100";
                 iconAkses.className = "fa-solid fa-lock-open";
@@ -653,7 +639,6 @@
                 bannerOut.classList.remove('hidden');
             }
 
-            // Kunci/buka semua input dan tombol simpan di form
             document.querySelectorAll('.input-protected, .btn-protected').forEach(el => {
                 el.disabled = !isUnlocked;
             });
@@ -672,8 +657,8 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...';
             btn.disabled = true;
 
-            google.script.run
-                .withSuccessHandler(function(res) {
+            callBackend("verifyAccessCode", { kodeAkses: kode }, "POST")
+                .then(res => {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
                     if (res.success) {
@@ -686,12 +671,11 @@
                         showToast(res.message || "Kode akses salah", true);
                     }
                 })
-                .withFailureHandler(function(err) {
+                .catch(() => {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
                     showToast("Gagal menghubungi server", true);
-                })
-                .verifyAccessCode(kode);
+                });
         }
 
         function lockAccess() {
@@ -704,36 +688,27 @@
         }
 
         // --- Fungsi Utilitas UI ---
-
-        // Menampilkan pesan notifikasi (Toast)
         function showToast(message, isError = false) {
             const toast = document.getElementById("toast");
             toast.innerText = message;
-            toast.style.backgroundColor = isError ? "#ef4444" : "#10b981"; // Merah untuk error, Hijau untuk sukses
+            toast.style.backgroundColor = isError ? "#ef4444" : "#10b981";
             toast.className = "show";
-            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+            setTimeout(function() { toast.className = toast.className.replace("show", ""); }, 3000);
         }
 
-        // Format angka ke format Rupiah
         function formatRupiah(angka) {
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
         }
 
-        // Tampilkan/Sembunyikan Loader
         function toggleLoader(show) {
             const loader = document.getElementById('global-loader');
-            if(show) {
-                loader.classList.remove('hidden');
-            } else {
-                loader.classList.add('hidden');
-            }
+            if (show) loader.classList.remove('hidden');
+            else loader.classList.add('hidden');
         }
 
         // --- Navigasi Halaman ---
-        
         function showPage(pageId, element = null) {
-            // Ubah gaya menu aktif
-            if(element) {
+            if (element) {
                 document.querySelectorAll('.menu-item').forEach(el => {
                     el.classList.remove('bg-white/20', 'font-medium', 'opacity-100');
                     el.classList.add('opacity-80');
@@ -742,15 +717,12 @@
                 element.classList.remove('opacity-80');
             }
 
-            // Sembunyikan semua halaman
             document.querySelectorAll('.page-section').forEach(el => {
                 el.classList.remove('active');
             });
-            
-            // Tampilkan halaman yang dituju
+
             document.getElementById('page-' + pageId).classList.add('active');
 
-            // Ubah judul header
             const titles = {
                 'dashboard': 'Ringkasan Dashboard',
                 'input-pemasukan': 'Catat Pemasukan',
@@ -759,112 +731,88 @@
             };
             document.getElementById('page-title').innerText = titles[pageId] || 'KasKITA';
 
-            // Tutup sidebar jika di mode mobile
             if (window.innerWidth <= 768) {
                 document.getElementById('sidebar').classList.remove('open');
                 document.getElementById('overlay').classList.remove('show');
             }
 
-            // Jika membuka halaman tertentu, pastikan data up to date di UI
-            if(pageId === 'dashboard' || pageId === 'rekapitulasi') {
+            if (pageId === 'dashboard' || pageId === 'rekapitulasi') {
                 updateUIWithData();
             }
         }
 
         function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('overlay');
-            sidebar.classList.toggle('open');
-            overlay.classList.toggle('show');
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('show');
         }
 
         // --- Pengelolaan Data ---
-
-        // Memanggil fungsi getDashboardData dari Google Apps Script (Backend)
         function loadDataFromGoogle() {
             toggleLoader(true);
-            google.script.run
-                .withSuccessHandler(function(response) {
-                    // Simpan data dari server ke cache lokal
+            callBackend("getDashboardData", {}, "GET")
+                .then(response => {
                     globalDataCache = response.rekapData || [];
                     globalTotalIn = response.totalPemasukan || 0;
                     globalTotalOut = response.totalPengeluaran || 0;
                     globalSaldo = response.saldo || 0;
-                    
-                    // Update tampilan UI
                     updateUIWithData();
                     toggleLoader(false);
                 })
-                .withFailureHandler(function(error) {
+                .catch(error => {
                     console.error("Error fetching data:", error);
                     showToast("Gagal memuat data dari Spreadsheet", true);
                     toggleLoader(false);
-                })
-                .getDashboardData(); // Memanggil fungsi di Code.gs
+                });
         }
 
-        // Memperbarui UI berdasarkan data cache dan filter yang aktif
         function updateUIWithData() {
             applyDashFilter();
             applyRekapFilter();
         }
 
-        // Fungsi filter data berdasarkan bulan (format: "MM" atau "all")
         function filterDataByMonth(data, monthStr) {
             if (monthStr === "all") return data;
             return data.filter(item => {
-                // asumsi format tanggal YYYY-MM-DD
                 const parts = item.tanggal.split('-');
                 return parts.length >= 2 && parts[1] === monthStr;
             });
         }
 
-        // Menerapkan filter di halaman Dashboard
         function applyDashFilter() {
             const monthVal = document.getElementById('dash-month-filter').value;
             const filteredData = filterDataByMonth(globalDataCache, monthVal);
-            
-            // Hitung ulang total untuk bulan tersebut
+
             let tIn = 0; let tOut = 0;
             filteredData.forEach(item => {
-                if(item.jenis === 'Pemasukan') tIn += item.nominal;
-                if(item.jenis === 'Pengeluaran') tOut += item.nominal;
+                if (item.jenis === 'Pemasukan') tIn += item.nominal;
+                if (item.jenis === 'Pengeluaran') tOut += item.nominal;
             });
             let sal = tIn - tOut;
 
-            // Update kartu dashboard
             document.getElementById('dash-pemasukan').innerText = formatRupiah(tIn);
             document.getElementById('dash-pengeluaran').innerText = formatRupiah(tOut);
-            
-            const textSaldo = document.getElementById('dash-saldo');
-            textSaldo.innerText = formatRupiah(sal);
-            
-            // Render 5 transaksi terakhir dari data yang sudah difilter
+            document.getElementById('dash-saldo').innerText = formatRupiah(sal);
+
             renderDashboardTable(filteredData.slice(0, 5));
         }
 
-        // Menerapkan filter di halaman Rekapitulasi
         function applyRekapFilter() {
             const monthVal = document.getElementById('rekap-month-filter').value;
             const filteredData = filterDataByMonth(globalDataCache, monthVal);
-            
+
             let tIn = 0; let tOut = 0;
             filteredData.forEach(item => {
-                if(item.jenis === 'Pemasukan') tIn += item.nominal;
-                if(item.jenis === 'Pengeluaran') tOut += item.nominal;
+                if (item.jenis === 'Pemasukan') tIn += item.nominal;
+                if (item.jenis === 'Pengeluaran') tOut += item.nominal;
             });
             let sal = tIn - tOut;
 
-            // Update ringkasan rekap
             document.getElementById('rekap-total-in').innerText = formatRupiah(tIn);
             document.getElementById('rekap-total-out').innerText = formatRupiah(tOut);
-            
             document.getElementById('rekap-saldo-akhir').innerText = formatRupiah(monthVal === 'all' ? globalSaldo : sal);
 
-            // Render tabel rekap penuh
             renderRekapTable(filteredData);
-            
-            // Update Teks PDF Subtitle
+
             const monthNames = ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
             const subtitle = monthVal === 'all' ? "Semua Waktu" : "Bulan " + monthNames[parseInt(monthVal)];
             document.getElementById('pdf-subtitle').innerText = "Periode: " + subtitle;
@@ -873,7 +821,7 @@
         function renderDashboardTable(data) {
             const tbody = document.getElementById('dash-table-body');
             tbody.innerHTML = '';
-            
+
             if (data.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-gray-500 italic text-xs">Belum ada transaksi</td></tr>';
                 return;
@@ -902,7 +850,7 @@
         function renderRekapTable(data) {
             const tbody = document.getElementById('rekap-table-body');
             tbody.innerHTML = '';
-            
+
             if (data.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-gray-500 italic text-sm">Tidak ada data untuk periode ini</td></tr>';
                 return;
@@ -912,8 +860,7 @@
                 const isPemasukan = item.jenis === 'Pemasukan';
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-gray-50 transition-colors border-b border-gray-100 last:border-0';
-                
-                // Jika pemasukan, kolom pengeluaran kosong (-), begitu sebaliknya.
+
                 const valIn = isPemasukan ? formatRupiah(item.nominal) : '-';
                 const valOut = !isPemasukan ? formatRupiah(item.nominal) : '-';
 
@@ -929,10 +876,8 @@
         }
 
         // --- Form Handlers ---
-
         function submitPemasukan(e) {
-            e.preventDefault(); // Mencegah reload halaman
-
+            e.preventDefault();
             if (!activeAccessCode) {
                 showToast("Mode Read Only! Silakan masukkan Kode Akses.", true);
                 openAccessModal();
@@ -951,42 +896,36 @@
                 kodeAkses: activeAccessCode
             };
 
-            // Panggil server script
-            google.script.run
-                .withSuccessHandler(function(res) {
+            callBackend("savePemasukan", data, "POST")
+                .then(res => {
                     btn.innerHTML = originalText;
                     btn.disabled = !activeAccessCode;
-                    if(res.success) {
+                    if (res.success) {
                         showToast("Pemasukan berhasil dicatat!");
                         document.getElementById('form-pemasukan').reset();
-                        // Reset tanggal ke hari ini setelah clear form
                         document.getElementById('in-tanggal').value = new Date().toISOString().split('T')[0];
-                        // Muat ulang data agar rekap up to date
                         loadDataFromGoogle();
                     } else {
                         showToast(res.message, true);
                     }
                 })
-                .withFailureHandler(function(err) {
+                .catch(() => {
                     btn.innerHTML = originalText;
                     btn.disabled = !activeAccessCode;
                     showToast("Gagal menghubungi server", true);
-                })
-                .savePemasukan(data);
+                });
         }
 
         function submitPengeluaran(e) {
             e.preventDefault();
-
             if (!activeAccessCode) {
                 showToast("Mode Read Only! Silakan masukkan Kode Akses.", true);
                 openAccessModal();
                 return;
             }
-            
+
             const nominalOut = parseFloat(document.getElementById('out-nominal').value);
-            // Opsional: Validasi jika pengeluaran melebihi saldo
-            if(nominalOut > globalSaldo) {
+            if (nominalOut > globalSaldo) {
                 console.warn("Pengeluaran melebihi sisa saldo");
             }
 
@@ -1002,11 +941,11 @@
                 kodeAkses: activeAccessCode
             };
 
-            google.script.run
-                .withSuccessHandler(function(res) {
+            callBackend("savePengeluaran", data, "POST")
+                .then(res => {
                     btn.innerHTML = originalText;
                     btn.disabled = !activeAccessCode;
-                    if(res.success) {
+                    if (res.success) {
                         showToast("Pengeluaran berhasil dicatat!");
                         document.getElementById('form-pengeluaran').reset();
                         document.getElementById('out-tanggal').value = new Date().toISOString().split('T')[0];
@@ -1015,90 +954,33 @@
                         showToast(res.message, true);
                     }
                 })
-                .withFailureHandler(function(err) {
+                .catch(() => {
                     btn.innerHTML = originalText;
                     btn.disabled = !activeAccessCode;
                     showToast("Gagal menghubungi server", true);
-                })
-                .savePengeluaran(data);
+                });
         }
 
         // --- Fitur Cetak PDF ---
-        
         function cetakLaporanPDF() {
-            // Menyiapkan elemen yang akan di-print
             const element = document.getElementById('printable-area');
             const headerPdf = document.getElementById('pdf-header');
-            
-            // Tampilkan header khusus PDF
             headerPdf.classList.remove('hidden');
 
-            // Konfigurasi html2pdf
             const opt = {
-                margin:       10, // mm
-                filename:     'Laporan_KasKITA_' + Date.now() + '.pdf',
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true },
-                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                margin: 10,
+                filename: 'Laporan_KasKITA_' + Date.now() + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 
-            // Eksekusi print
             html2pdf().set(opt).from(element).save().then(() => {
-                // Sembunyikan kembali header PDF setelah proses selesai
                 setTimeout(() => {
                     headerPdf.classList.add('hidden');
-                }, 1000); // delay sedikit agar proses render selesai sebelum di-hide
+                }, 1000);
             });
         }
-      
-      // Tempel URL Web App Apps Script (/exec) di sini
-      const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwbN5WbqYIOy0H6xR5fyMov0eXQFXEty0PF3UL2l2Z6gIFrnZEsxJegb-FxXn7MepGY/exec";
-
-      // Deteksi otomatis: apakah sedang berjalan di dalam Google Apps Script?
-      function isAppsScriptEnv() {
-          return typeof google !== "undefined" && google.script && google.script.run;
-      }
-
-      /**
-       * Jembatan universal untuk memanggil backend:
-       * - Di Apps Script -> otomatis pakai google.script.run
-       * - Di GitHub Pages -> otomatis pakai fetch()
-       */
-      function callBackend(action, payload = {}, method = "POST") {
-          return new Promise((resolve, reject) => {
-              if (isAppsScriptEnv()) {
-                  const runner = google.script.run
-                      .withSuccessHandler(resolve)
-                      .withFailureHandler(reject);
-
-                  if (action === "getDashboardData") return runner.getDashboardData();
-                  if (action === "verifyAccessCode") return runner.verifyAccessCode(payload.kodeAkses);
-                  if (action === "savePemasukan") return runner.savePemasukan(payload);
-                  if (action === "savePengeluaran") return runner.savePengeluaran(payload);
-                  return reject(new Error("Action tidak dikenal: " + action));
-              }
-
-              // Mode GitHub Pages (fetch ke Web App Apps Script)
-              if (method === "GET") {
-                  const params = new URLSearchParams({ action, ...payload }).toString();
-                  fetch(`${GAS_API_URL}?${params}`)
-                      .then(res => res.json())
-                      .then(resolve)
-                      .catch(reject);
-              } else {
-                  // Pakai text/plain agar terhindar dari CORS preflight (OPTIONS) yang tidak didukung GAS
-                  fetch(GAS_API_URL, {
-                      method: "POST",
-                      headers: { "Content-Type": "text/plain;charset=utf-8" },
-                      body: JSON.stringify({ action, ...payload })
-                  })
-                      .then(res => res.json())
-                      .then(resolve)
-                      .catch(reject);
-              }
-          });
-      }
-
     </script>
 </body>
 </html>
