@@ -291,22 +291,24 @@
 
             <!-- 2. HALAMAN INPUT PEMASUKAN -->
             <div id="page-input-pemasukan" class="page-section">
-                <div class="max-w-xl mx-auto">
-                    <div class="glass-panel rounded-2xl shadow-lg overflow-hidden">
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <!-- Card Form Pemasukan -->
+                    <div class="max-w-xl mx-auto glass-panel rounded-2xl shadow-lg overflow-hidden">
                         <div class="bg-gradient-to-r from-green-500 to-green-400 p-4 text-white text-center">
                             <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-1.5 backdrop-blur-sm">
                                 <i class="fa-solid fa-arrow-turn-down text-lg"></i>
                             </div>
-                            <h3 class="text-lg font-bold">Catat Pemasukan</h3>
-                            <p class="text-green-50 text-xs mt-0.5">Tambahkan dana masuk ke kas</p>
+                            <h3 id="form-in-title" class="text-lg font-bold">Catat Pemasukan</h3>
+                            <p id="form-in-subtitle" class="text-green-50 text-xs mt-0.5">Tambahkan dana masuk ke kas</p>
                         </div>
 
                         <div id="readonly-banner-in" class="bg-amber-50 border-b border-amber-200 px-5 py-2.5 flex items-center justify-between text-xs text-amber-800">
-                            <span><i class="fa-solid fa-lock mr-1.5"></i> Mode Read Only. Klik tombol <strong>Akses</strong> untuk mulai input data.</span>
+                            <span><i class="fa-solid fa-lock mr-1.5"></i> Mode Read Only. Klik tombol <strong>Akses</strong> untuk mulai input/edit/hapus data.</span>
                             <button type="button" onclick="openAccessModal()" class="font-bold underline hover:text-amber-900 ml-2 whitespace-nowrap">Buka Akses</button>
                         </div>
 
                         <form id="form-pemasukan" onsubmit="submitPemasukan(event)" class="p-5 space-y-4 bg-white">
+                            <input type="hidden" id="in-id" value="">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 mb-1.5">Tanggal Transaksi</label>
                                 <div class="relative">
@@ -337,32 +339,67 @@
                                 </div>
                             </div>
 
-                            <button type="submit" id="btn-submit-in" class="btn-protected w-full bg-brand hover:bg-brand-dark text-white font-bold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex justify-center items-center gap-2 text-sm mt-2 disabled:opacity-50 disabled:cursor-not-allowed">
-                                <i class="fa-solid fa-floppy-disk"></i> Simpan Pemasukan
-                            </button>
+                            <div class="flex gap-2 mt-2">
+                                <button type="submit" id="btn-submit-in" class="btn-protected flex-1 bg-brand hover:bg-brand-dark text-white font-bold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex justify-center items-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <i class="fa-solid fa-floppy-disk"></i> Simpan Pemasukan
+                                </button>
+                                <button type="button" id="btn-cancel-in" onclick="cancelEditPemasukan()" class="hidden bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-4 rounded-xl transition-all text-sm">
+                                    Batal
+                                </button>
+                            </div>
                         </form>
+                    </div>
+
+                    <!-- Tabel Riwayat Pemasukan (Edit & Hapus) -->
+                    <div class="glass-panel rounded-2xl p-5 shadow-sm bg-white">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
+                                <i class="fa-solid fa-list-ul text-brand"></i> Riwayat Pemasukan
+                            </h3>
+                            <span class="text-xs text-gray-500">Klik ikon pensil untuk edit atau tong sampah untuk hapus</span>
+                        </div>
+                        <div class="overflow-x-auto border rounded-xl">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-2.5 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider w-12">No</th>
+                                        <th class="px-4 py-2.5 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider w-28">Tanggal</th>
+                                        <th class="px-4 py-2.5 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider">Keterangan</th>
+                                        <th class="px-4 py-2.5 text-right text-[11px] font-bold text-green-600 uppercase tracking-wider">Nominal</th>
+                                        <th class="px-4 py-2.5 text-center text-[11px] font-bold text-gray-500 uppercase tracking-wider w-28">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="in-table-body" class="bg-white divide-y divide-gray-100 text-[13px]">
+                                    <tr>
+                                        <td colspan="5" class="py-6 text-center text-gray-400">Memuat data pemasukan...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- 3. HALAMAN INPUT PENGELUARAN -->
             <div id="page-input-pengeluaran" class="page-section">
-                <div class="max-w-xl mx-auto">
-                    <div class="glass-panel rounded-2xl shadow-lg overflow-hidden">
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <!-- Card Form Pengeluaran -->
+                    <div class="max-w-xl mx-auto glass-panel rounded-2xl shadow-lg overflow-hidden">
                         <div class="bg-gradient-to-r from-red-500 to-red-400 p-4 text-white text-center">
                             <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-1.5 backdrop-blur-sm">
                                 <i class="fa-solid fa-arrow-turn-up text-lg"></i>
                             </div>
-                            <h3 class="text-lg font-bold">Catat Pengeluaran</h3>
-                            <p class="text-red-50 text-xs mt-0.5">Catat penggunaan dana kas</p>
+                            <h3 id="form-out-title" class="text-lg font-bold">Catat Pengeluaran</h3>
+                            <p id="form-out-subtitle" class="text-red-50 text-xs mt-0.5">Catat penggunaan dana kas</p>
                         </div>
 
                         <div id="readonly-banner-out" class="bg-amber-50 border-b border-amber-200 px-5 py-2.5 flex items-center justify-between text-xs text-amber-800">
-                            <span><i class="fa-solid fa-lock mr-1.5"></i> Mode Read Only. Klik tombol <strong>Akses</strong> untuk mulai input data.</span>
+                            <span><i class="fa-solid fa-lock mr-1.5"></i> Mode Read Only. Klik tombol <strong>Akses</strong> untuk mulai input/edit/hapus data.</span>
                             <button type="button" onclick="openAccessModal()" class="font-bold underline hover:text-amber-900 ml-2 whitespace-nowrap">Buka Akses</button>
                         </div>
 
                         <form id="form-pengeluaran" onsubmit="submitPengeluaran(event)" class="p-5 space-y-4 bg-white">
+                            <input type="hidden" id="out-id" value="">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 mb-1.5">Tanggal Transaksi</label>
                                 <div class="relative">
@@ -393,10 +430,43 @@
                                 </div>
                             </div>
 
-                            <button type="submit" id="btn-submit-out" class="btn-protected w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex justify-center items-center gap-2 text-sm mt-2 disabled:opacity-50 disabled:cursor-not-allowed">
-                                <i class="fa-solid fa-file-invoice-dollar"></i> Simpan Pengeluaran
-                            </button>
+                            <div class="flex gap-2 mt-2">
+                                <button type="submit" id="btn-submit-out" class="btn-protected flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex justify-center items-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <i class="fa-solid fa-file-invoice-dollar"></i> Simpan Pengeluaran
+                                </button>
+                                <button type="button" id="btn-cancel-out" onclick="cancelEditPengeluaran()" class="hidden bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-4 rounded-xl transition-all text-sm">
+                                    Batal
+                                </button>
+                            </div>
                         </form>
+                    </div>
+
+                    <!-- Tabel Riwayat Pengeluaran (Edit & Hapus) -->
+                    <div class="glass-panel rounded-2xl p-5 shadow-sm bg-white">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
+                                <i class="fa-solid fa-list-ul text-red-500"></i> Riwayat Pengeluaran
+                            </h3>
+                            <span class="text-xs text-gray-500">Klik ikon pensil untuk edit atau tong sampah untuk hapus</span>
+                        </div>
+                        <div class="overflow-x-auto border rounded-xl">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-2.5 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider w-12">No</th>
+                                        <th class="px-4 py-2.5 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider w-28">Tanggal</th>
+                                        <th class="px-4 py-2.5 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider">Keterangan</th>
+                                        <th class="px-4 py-2.5 text-right text-[11px] font-bold text-red-500 uppercase tracking-wider">Nominal</th>
+                                        <th class="px-4 py-2.5 text-center text-[11px] font-bold text-gray-500 uppercase tracking-wider w-28">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="out-table-body" class="bg-white divide-y divide-gray-100 text-[13px]">
+                                    <tr>
+                                        <td colspan="5" class="py-6 text-center text-gray-400">Memuat data pengeluaran...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -537,7 +607,11 @@
                     if (action === "getDashboardData") return runner.getDashboardData();
                     if (action === "verifyAccessCode") return runner.verifyAccessCode(payload.kodeAkses);
                     if (action === "savePemasukan") return runner.savePemasukan(payload);
+                    if (action === "updatePemasukan") return runner.updatePemasukan(payload);
+                    if (action === "deletePemasukan") return runner.deletePemasukan(payload);
                     if (action === "savePengeluaran") return runner.savePengeluaran(payload);
+                    if (action === "updatePengeluaran") return runner.updatePengeluaran(payload);
+                    if (action === "deletePengeluaran") return runner.deletePengeluaran(payload);
                     return reject(new Error("Action tidak dikenal: " + action));
                 }
 
@@ -637,11 +711,15 @@
                 btnKunci.classList.add('hidden');
                 bannerIn.classList.remove('hidden');
                 bannerOut.classList.remove('hidden');
+                cancelEditPemasukan();
+                cancelEditPengeluaran();
             }
 
             document.querySelectorAll('.input-protected, .btn-protected').forEach(el => {
                 el.disabled = !isUnlocked;
             });
+
+            renderInputTables();
         }
 
         function submitAccessCode(e) {
@@ -700,6 +778,15 @@
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
         }
 
+        function escapeHtml(text) {
+            return (text || "").toString()
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
         function toggleLoader(show) {
             const loader = document.getElementById('global-loader');
             if (show) loader.classList.remove('hidden');
@@ -736,7 +823,7 @@
                 document.getElementById('overlay').classList.remove('show');
             }
 
-            if (pageId === 'dashboard' || pageId === 'rekapitulasi') {
+            if (pageId === 'dashboard' || pageId === 'rekapitulasi' || pageId === 'input-pemasukan' || pageId === 'input-pengeluaran') {
                 updateUIWithData();
             }
         }
@@ -768,6 +855,7 @@
         function updateUIWithData() {
             applyDashFilter();
             applyRekapFilter();
+            renderInputTables();
         }
 
         function filterDataByMonth(data, monthStr) {
@@ -833,7 +921,7 @@
                 tr.className = 'border-b border-gray-100 hover:bg-gray-50 transition-colors';
                 tr.innerHTML = `
                     <td class="py-2.5 px-4 text-[13px] whitespace-nowrap text-gray-500">${item.tanggal}</td>
-                    <td class="py-2.5 px-4 text-[13px] text-gray-800 font-medium">${item.keterangan}</td>
+                    <td class="py-2.5 px-4 text-[13px] text-gray-800 font-medium">${escapeHtml(item.keterangan)}</td>
                     <td class="py-2.5 px-4 text-center">
                         <span class="px-2 py-0.5 text-[10px] rounded-full ${isPemasukan ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'} font-bold uppercase tracking-wide">
                             ${item.jenis}
@@ -867,7 +955,7 @@
                 tr.innerHTML = `
                     <td class="px-4 py-3 whitespace-nowrap text-[13px] text-gray-500">${index + 1}</td>
                     <td class="px-4 py-3 whitespace-nowrap text-[13px] font-medium text-gray-700">${item.tanggal}</td>
-                    <td class="px-4 py-3 text-[13px] text-gray-800">${item.keterangan}</td>
+                    <td class="px-4 py-3 text-[13px] text-gray-800">${escapeHtml(item.keterangan)}</td>
                     <td class="px-4 py-3 whitespace-nowrap text-[13px] text-right font-bold text-green-600">${valIn}</td>
                     <td class="px-4 py-3 whitespace-nowrap text-[13px] text-right font-bold text-red-500">${valOut}</td>
                 `;
@@ -875,7 +963,209 @@
             });
         }
 
-        // --- Form Handlers ---
+        function renderInputTables() {
+            const dataIn = globalDataCache.filter(item => item.jenis === 'Pemasukan');
+            const dataOut = globalDataCache.filter(item => item.jenis === 'Pengeluaran');
+            const isUnlocked = activeAccessCode.trim() !== "";
+
+            // Render Tabel Riwayat Pemasukan
+            const tbodyIn = document.getElementById('in-table-body');
+            tbodyIn.innerHTML = '';
+            if (dataIn.length === 0) {
+                tbodyIn.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-gray-400 italic">Belum ada data pemasukan</td></tr>';
+            } else {
+                dataIn.forEach((item, index) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-green-50/40 transition-colors';
+                    tr.innerHTML = `
+                        <td class="px-4 py-2.5 text-gray-500">${index + 1}</td>
+                        <td class="px-4 py-2.5 whitespace-nowrap font-medium text-gray-700">${item.tanggal}</td>
+                        <td class="px-4 py-2.5 text-gray-800">${escapeHtml(item.keterangan)}</td>
+                        <td class="px-4 py-2.5 whitespace-nowrap text-right font-bold text-green-600">${formatRupiah(item.nominal)}</td>
+                        <td class="px-4 py-2.5 whitespace-nowrap text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="editPemasukan('${escapeHtml(item.id)}')" ${!isUnlocked ? 'disabled' : ''} title="Edit"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-700 hover:bg-amber-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button type="button" onclick="hapusPemasukan('${escapeHtml(item.id)}')" ${!isUnlocked ? 'disabled' : ''} title="Hapus"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-100 text-red-600 hover:bg-red-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbodyIn.appendChild(tr);
+                });
+            }
+
+            // Render Tabel Riwayat Pengeluaran
+            const tbodyOut = document.getElementById('out-table-body');
+            tbodyOut.innerHTML = '';
+            if (dataOut.length === 0) {
+                tbodyOut.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-gray-400 italic">Belum ada data pengeluaran</td></tr>';
+            } else {
+                dataOut.forEach((item, index) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-red-50/40 transition-colors';
+                    tr.innerHTML = `
+                        <td class="px-4 py-2.5 text-gray-500">${index + 1}</td>
+                        <td class="px-4 py-2.5 whitespace-nowrap font-medium text-gray-700">${item.tanggal}</td>
+                        <td class="px-4 py-2.5 text-gray-800">${escapeHtml(item.keterangan)}</td>
+                        <td class="px-4 py-2.5 whitespace-nowrap text-right font-bold text-red-500">${formatRupiah(item.nominal)}</td>
+                        <td class="px-4 py-2.5 whitespace-nowrap text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="editPengeluaran('${escapeHtml(item.id)}')" ${!isUnlocked ? 'disabled' : ''} title="Edit"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-700 hover:bg-amber-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button type="button" onclick="hapusPengeluaran('${escapeHtml(item.id)}')" ${!isUnlocked ? 'disabled' : ''} title="Hapus"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-100 text-red-600 hover:bg-red-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbodyOut.appendChild(tr);
+                });
+            }
+        }
+
+        // --- Edit & Hapus Pemasukan ---
+        function editPemasukan(id) {
+            if (!activeAccessCode) {
+                showToast("Mode Read Only! Silakan masukkan Kode Akses.", true);
+                openAccessModal();
+                return;
+            }
+            const item = globalDataCache.find(d => d.id === id && d.jenis === 'Pemasukan');
+            if (!item) return;
+
+            document.getElementById('in-id').value = item.id;
+            document.getElementById('in-tanggal').value = item.tanggal;
+            document.getElementById('in-keterangan').value = item.keterangan;
+            document.getElementById('in-nominal').value = item.nominal;
+
+            document.getElementById('form-in-title').innerText = "Edit Pemasukan";
+            document.getElementById('form-in-subtitle').innerText = "Perbarui data pemasukan yang dipilih";
+            document.getElementById('btn-submit-in').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Update Pemasukan';
+            document.getElementById('btn-cancel-in').classList.remove('hidden');
+
+            document.getElementById('form-pemasukan').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function cancelEditPemasukan() {
+            document.getElementById('in-id').value = "";
+            document.getElementById('form-pemasukan').reset();
+            document.getElementById('in-tanggal').value = new Date().toISOString().split('T')[0];
+
+            document.getElementById('form-in-title').innerText = "Catat Pemasukan";
+            document.getElementById('form-in-subtitle').innerText = "Tambahkan dana masuk ke kas";
+            document.getElementById('btn-submit-in').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Simpan Pemasukan';
+            document.getElementById('btn-cancel-in').classList.add('hidden');
+        }
+
+        function hapusPemasukan(id) {
+            if (!activeAccessCode) {
+                showToast("Mode Read Only! Silakan masukkan Kode Akses.", true);
+                openAccessModal();
+                return;
+            }
+            const item = globalDataCache.find(d => d.id === id && d.jenis === 'Pemasukan');
+            if (!item) return;
+
+            if (!confirm(`Yakin ingin menghapus pemasukan "${item.keterangan}" sebesar ${formatRupiah(item.nominal)}?`)) {
+                return;
+            }
+
+            toggleLoader(true);
+            callBackend("deletePemasukan", { id: id, kodeAkses: activeAccessCode }, "POST")
+                .then(res => {
+                    toggleLoader(false);
+                    if (res.success) {
+                        showToast(res.message || "Data Pemasukan berhasil dihapus!");
+                        if (document.getElementById('in-id').value === id) {
+                            cancelEditPemasukan();
+                        }
+                        loadDataFromGoogle();
+                    } else {
+                        showToast(res.message || "Gagal menghapus data", true);
+                    }
+                })
+                .catch(() => {
+                    toggleLoader(false);
+                    showToast("Gagal menghubungi server", true);
+                });
+        }
+
+        // --- Edit & Hapus Pengeluaran ---
+        function editPengeluaran(id) {
+            if (!activeAccessCode) {
+                showToast("Mode Read Only! Silakan masukkan Kode Akses.", true);
+                openAccessModal();
+                return;
+            }
+            const item = globalDataCache.find(d => d.id === id && d.jenis === 'Pengeluaran');
+            if (!item) return;
+
+            document.getElementById('out-id').value = item.id;
+            document.getElementById('out-tanggal').value = item.tanggal;
+            document.getElementById('out-keterangan').value = item.keterangan;
+            document.getElementById('out-nominal').value = item.nominal;
+
+            document.getElementById('form-out-title').innerText = "Edit Pengeluaran";
+            document.getElementById('form-out-subtitle').innerText = "Perbarui data pengeluaran yang dipilih";
+            document.getElementById('btn-submit-out').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Update Pengeluaran';
+            document.getElementById('btn-cancel-out').classList.remove('hidden');
+
+            document.getElementById('form-pengeluaran').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function cancelEditPengeluaran() {
+            document.getElementById('out-id').value = "";
+            document.getElementById('form-pengeluaran').reset();
+            document.getElementById('out-tanggal').value = new Date().toISOString().split('T')[0];
+
+            document.getElementById('form-out-title').innerText = "Catat Pengeluaran";
+            document.getElementById('form-out-subtitle').innerText = "Catat penggunaan dana kas";
+            document.getElementById('btn-submit-out').innerHTML = '<i class="fa-solid fa-file-invoice-dollar"></i> Simpan Pengeluaran';
+            document.getElementById('btn-cancel-out').classList.add('hidden');
+        }
+
+        function hapusPengeluaran(id) {
+            if (!activeAccessCode) {
+                showToast("Mode Read Only! Silakan masukkan Kode Akses.", true);
+                openAccessModal();
+                return;
+            }
+            const item = globalDataCache.find(d => d.id === id && d.jenis === 'Pengeluaran');
+            if (!item) return;
+
+            if (!confirm(`Yakin ingin menghapus pengeluaran "${item.keterangan}" sebesar ${formatRupiah(item.nominal)}?`)) {
+                return;
+            }
+
+            toggleLoader(true);
+            callBackend("deletePengeluaran", { id: id, kodeAkses: activeAccessCode }, "POST")
+                .then(res => {
+                    toggleLoader(false);
+                    if (res.success) {
+                        showToast(res.message || "Data Pengeluaran berhasil dihapus!");
+                        if (document.getElementById('out-id').value === id) {
+                            cancelEditPengeluaran();
+                        }
+                        loadDataFromGoogle();
+                    } else {
+                        showToast(res.message || "Gagal menghapus data", true);
+                    }
+                })
+                .catch(() => {
+                    toggleLoader(false);
+                    showToast("Gagal menghubungi server", true);
+                });
+        }
+
+        // --- Form Handlers (Simpan & Update) ---
         function submitPemasukan(e) {
             e.preventDefault();
             if (!activeAccessCode) {
@@ -884,28 +1174,32 @@
                 return;
             }
 
+            const editId = document.getElementById('in-id').value.trim();
+            const isEdit = editId !== "";
             const btn = document.getElementById('btn-submit-in');
             const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+            btn.innerHTML = isEdit ? '<i class="fa-solid fa-spinner fa-spin"></i> Memperbarui...' : '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
             btn.disabled = true;
 
             const data = {
+                id: editId,
                 tanggal: document.getElementById('in-tanggal').value,
                 keterangan: document.getElementById('in-keterangan').value,
                 nominal: document.getElementById('in-nominal').value,
                 kodeAkses: activeAccessCode
             };
 
-            callBackend("savePemasukan", data, "POST")
+            const action = isEdit ? "updatePemasukan" : "savePemasukan";
+
+            callBackend(action, data, "POST")
                 .then(res => {
-                    btn.innerHTML = originalText;
                     btn.disabled = !activeAccessCode;
                     if (res.success) {
-                        showToast("Pemasukan berhasil dicatat!");
-                        document.getElementById('form-pemasukan').reset();
-                        document.getElementById('in-tanggal').value = new Date().toISOString().split('T')[0];
+                        showToast(res.message || (isEdit ? "Pemasukan berhasil diperbarui!" : "Pemasukan berhasil dicatat!"));
+                        cancelEditPemasukan();
                         loadDataFromGoogle();
                     } else {
+                        btn.innerHTML = originalText;
                         showToast(res.message, true);
                     }
                 })
@@ -924,33 +1218,34 @@
                 return;
             }
 
+            const editId = document.getElementById('out-id').value.trim();
+            const isEdit = editId !== "";
             const nominalOut = parseFloat(document.getElementById('out-nominal').value);
-            if (nominalOut > globalSaldo) {
-                console.warn("Pengeluaran melebihi sisa saldo");
-            }
 
             const btn = document.getElementById('btn-submit-out');
             const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+            btn.innerHTML = isEdit ? '<i class="fa-solid fa-spinner fa-spin"></i> Memperbarui...' : '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
             btn.disabled = true;
 
             const data = {
+                id: editId,
                 tanggal: document.getElementById('out-tanggal').value,
                 keterangan: document.getElementById('out-keterangan').value,
                 nominal: nominalOut,
                 kodeAkses: activeAccessCode
             };
 
-            callBackend("savePengeluaran", data, "POST")
+            const action = isEdit ? "updatePengeluaran" : "savePengeluaran";
+
+            callBackend(action, data, "POST")
                 .then(res => {
-                    btn.innerHTML = originalText;
                     btn.disabled = !activeAccessCode;
                     if (res.success) {
-                        showToast("Pengeluaran berhasil dicatat!");
-                        document.getElementById('form-pengeluaran').reset();
-                        document.getElementById('out-tanggal').value = new Date().toISOString().split('T')[0];
+                        showToast(res.message || (isEdit ? "Pengeluaran berhasil diperbarui!" : "Pengeluaran berhasil dicatat!"));
+                        cancelEditPengeluaran();
                         loadDataFromGoogle();
                     } else {
+                        btn.innerHTML = originalText;
                         showToast(res.message, true);
                     }
                 })
