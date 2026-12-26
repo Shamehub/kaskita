@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PT. Shamuetz Abadi - Premium Dashboard</title>
+    <!-- PWA Meta & Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#10401b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="KasKITA">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <!-- Favicon inline agar tidak muncul error 404 -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310401b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-size='34' fill='%23ffc107' font-family='Arial, sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS untuk styling utilitas -->
@@ -156,6 +163,10 @@
                 <i class="fa-solid fa-table-list w-5 text-center"></i>
                 Rekapitulasi
             </a>
+             <button id="btn-install-pwa" onclick="installPWA()" class="hidden w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 bg-brand-yellow text-brand-dark font-bold hover:bg-yellow-400 mt-4">
+                <i class="fa-solid fa-download w-5 text-center"></i>
+                Install Aplikasi
+            </button>
         </nav>
 
         <div class="p-4 border-t border-white/20">
@@ -1276,6 +1287,43 @@
                 }, 1000);
             });
         }
+
+        // --- Registrasi PWA & Tombol Install ---
+        let deferredPrompt = null;
+
+        if ('serviceWorker' in navigator && !isAppsScriptEnv()) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('PWA Service Worker aktif'))
+                    .catch((err) => console.warn('Gagal daftar Service Worker:', err));
+            });
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btnInstall = document.getElementById('btn-install-pwa');
+            if (btnInstall) btnInstall.classList.remove('hidden');
+        });
+
+        function installPWA() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choice) => {
+                if (choice.outcome === 'accepted') {
+                    showToast('Aplikasi KasKITA sedang di-install...');
+                }
+                deferredPrompt = null;
+                const btnInstall = document.getElementById('btn-install-pwa');
+                if (btnInstall) btnInstall.classList.add('hidden');
+            });
+        }
+
+        window.addEventListener('appinstalled', () => {
+            showToast('KasKITA berhasil di-install di HP!');
+            const btnInstall = document.getElementById('btn-install-pwa');
+            if (btnInstall) btnInstall.classList.add('hidden');
+        });
     </script>
 </body>
 </html>
